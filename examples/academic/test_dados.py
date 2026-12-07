@@ -16,7 +16,7 @@ def test_variacao_mensal_de_precos():
         delta = current - previous
         return delta, None if previous == 0 else delta / previous * 100
 
-    january, february = Decimal("4.90"), Decimal("5.50")
+    january, february = Decimal("5.00"), Decimal("5.50")
     delta, percent = change(january, february)
     assert delta == Decimal("0.50")
     assert Fraction(percent) == (Fraction(550, 500) - 1) * 100
