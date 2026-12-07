@@ -19,6 +19,7 @@ def test_variacao_mensal_de_precos():
     january, february = Decimal("5.00"), Decimal("5.50")
     delta, percent = change(january, february)
     assert delta == Decimal("0.50")
+    # O oráculo usa os valores da fixture em centavos, sem reaproveitar o cálculo.
     assert Fraction(percent) == (Fraction(550, 500) - 1) * 100
     assert change(Decimal(0), february) == (Decimal("5.50"), None)
 
