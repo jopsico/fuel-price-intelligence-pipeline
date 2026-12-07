@@ -4,6 +4,8 @@
 
 Executar testes unitários, parametrizados e de exceção sobre fixtures pequenas com respostas calculadas à mão. Em integração verificar contratos entre etapas. No ponta a ponta usar a entrada normal em ambiente limpo, do arquivo ao produto reaberto. Guardar comando, versões, entradas, esperado, observado, saída, status e referência ao registro. A suíte pública usa dados sintéticos. Regressões de snapshots e restauração autorizada têm evidência local revisada. Cobertura inicial de produção ≥90% é meta do FPIP. Atingir a meta exige também aprovação dos testes comportamentais pertinentes.
 
+A F07 reconciliou os 63 IDs com evidências históricas e verificações complementares. A reconciliação registra as lacunas de CI, documentação e entrega. [Resultado por ID](../quality/F07_ACCEPTANCE_RECONCILIATION.md)
+
 | ID | Requisito | Tipo | Cenário e oráculo observável |
 | --- | --- | --- | --- |
 | TA-001 | RF-001 | Integração | Simular GET 200 nas APIs e indisponibilidade ANP. Com ZIP autorizado registrar a alternativa e ler três fontes. Sem original válido, falhar na aquisição. |

@@ -99,3 +99,9 @@ O proprietário aprovou individualmente as quatro mudanças abaixo na autorizaç
 O proprietário aprovou formalmente a F06.6 com 18 PASS, 198 testes do projeto aprovados, 43 casos acadêmicos verificados e 195 das 208 competências integrais. A matriz preserva o retrato dessa verificação no relatório da fase.
 
 O proprietário autorizou a F06.7 com versionamento Git e commits reais, remoto Git exclusivamente privado local, configuração definitiva do DVC conforme DEC045, versionamento e restauração local dos snapshots e acesso à internet restrito a dependências e hooks necessários. Publicação externa, push para o GitHub e execução remota de workflows seguem sujeitos a autorização posterior.
+
+## F06.7 e F07 · Aceite e autorização em 07/12/2026
+
+O proprietário aprovou a F06.7 com 16 PASS e autorizou o encerramento da F06. A baseline `977a869` tinha árvore limpa, 198 testes de projeto, 43 casos acadêmicos, 92,37830320% de cobertura com ramificações, 204 competências integrais, quatro adiadas, cinco snapshots restaurados e cinco produtos reproduzidos pelo DVC. [Relatório de reprodução](implementation/F06_7_REPRODUCIBILITY_ENGINEERING_REPORT.md)
+
+O proprietário autorizou a F07, com repositório GitHub exclusivamente privado, envio do código e da documentação revisados, execução de GitHub Actions, branch isolada para regressão controlada e commits corretivos. A autorização exclui publicação pública, envio de datasets reais, DVC externo, custos adicionais e abertura da F08. Qualquer conteúdo proibido encontrado no histórico suspende o push. Saneamento destrutivo requer autorização específica.
