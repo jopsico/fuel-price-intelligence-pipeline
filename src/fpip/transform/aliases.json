@@ -1,0 +1,14 @@
+{
+  "version": "DEC028-2026-12-05",
+  "aliases": [
+    {
+      "municipio_anp": "SANTANA DO LIVRAMENTO",
+      "uf": "RS",
+      "cod_municipio": "4317103",
+      "nome_ibge": "Sant'Ana do Livramento",
+      "fonte": "https://www.gov.br/receitafederal/dados/municipios.csv/view",
+      "consultado_em": "2026-12-04",
+      "vigencia_historica": "NOT VERIFIED"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fpip"
+version = "0.1.0"
+description = "Fuel Price Intelligence Pipeline"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = ["pyarrow==26.0.1", "requests==2.34.2"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.6", "pre-commit==4.7.0", "build==1.6.1", "setuptools==84.2.1", "dvc==3.67.1"]
+academic = ["pandas==3.1.2", "python-dotenv==1.2.4", "black==26.10.1", "isort==9.0.2", "flake8==7.5.0", "pylint==4.1.5", "mypy==2.4.1", "bandit==1.9.4", "jupyter==1.1.1", "matplotlib==3.11.2"]
+
+[project.scripts]
+fpip = "fpip.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"fpip.transform" = ["aliases.json"]
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.coverage.run]
+source = ["fpip"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

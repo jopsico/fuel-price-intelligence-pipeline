@@ -1,0 +1,2 @@
+# Dependências de produção declaradas em pyproject.toml.
+-e .
