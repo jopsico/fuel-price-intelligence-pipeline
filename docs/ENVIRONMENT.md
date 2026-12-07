@@ -45,3 +45,5 @@ DEC018 define Python 3.13.2 como preferência e deixa a verificação de compati
 ## Ambiente local validado na F05 em 06/12/2026
 
 Python 3.13.2 e pip 24.3.1 foram verificados em `.venv/Scripts/python.exe`. Instalação dos três grupos, importações, pip check, Ruff, pytest, hooks, Parquet e instalação limpa do wheel passaram. As exclusões foram verificadas pelo Git 2.45.1.windows.1. O DVC 3.67.1 recuperou uma fixture em diretório isolado a partir do remoto local privado `fpip-local`. A URL fica em `.dvc/config.local`. A seleção de interpretador na interface do VS Code e as execuções remotas da CI seguem NOT VERIFIED. [Comandos, versões e evidências](architecture/F05_REPOSITORY_BOOTSTRAP_REPORT.md)
+
+Em 07/12/2026, o Windows reproduziu o build, a instalação do wheel em venv separada e os 198 testes a partir de clone privado limpo. O DVC 3.67.1 restaurou cinco snapshots em outro clone com cache independente e reproduziu os cinco produtos offline. A resolução de dependências no Linux e a execução do workflow no GitHub continuam NOT VERIFIED. [Verificação F06.7](implementation/F06_7_REPRODUCIBILITY_ENGINEERING_REPORT.md)

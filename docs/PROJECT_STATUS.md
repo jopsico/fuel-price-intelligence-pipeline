@@ -20,9 +20,9 @@
 | F06.4 — indicadores | APPROVED | Aceite formal do proprietário em 07/12/2026. A verificação técnica de 06/12 registrou 20 PASS, 158 testes e cobertura de 92,89481849%. [Relatório](implementation/F06_4_ANALYTICAL_PRODUCTS_REPORT.md) |
 | F06.5 — carga | APPROVED | Aceite formal do proprietário em 07/12/2026. A verificação técnica registrou 24 PASS, 181 testes, cobertura de 92,28841871% e duas execuções integrais determinísticas. [Relatório](implementation/F06_5_LOAD_END_TO_END_REPORT.md) |
 | F06.6 — demonstrações acadêmicas | APPROVED | Aceite formal do proprietário em 07/12/2026, com 18 PASS, 198 testes do projeto, 43 casos acadêmicos e 195 conteúdos integrais. [Remediação final](implementation/F06_6_ACADEMIC_DEMONSTRATIONS_REPORT.md#remediação-final--07122026) |
-| F06.7 — reprodução e controles | IN PROGRESS | Autorizada pelo proprietário em 07/12/2026. |
+| F06.7 — reprodução e controles | READY FOR REVIEW | Verificação local de 07/12/2026 com 16 PASS, 204 competências integrais e quatro adiadas. Aguarda aceite do proprietário. [Relatório](implementation/F06_7_REPRODUCIBILITY_ENGINEERING_REPORT.md) |
 | Conteúdos e requisitos da entrega implementada | PENDING | A matriz contém aplicações e evidências futuras. |
-| Verificações posteriores | PENDING | Interpretador selecionado na interface do VS Code, execução remota da CI e restauração dos cinco snapshots. As ferramentas locais usaram o executável explícito da .venv. |
+| Verificações posteriores | PENDING | Execução da CI no GitHub e resolução Linux em F07 mediante autorização. URL e referência da entrega em F09 mediante autorização. A seleção do interpretador na interface do VS Code continua NOT VERIFIED. |
 
 Estados permitidos: PENDING (aguarda início ou decisão), IN PROGRESS (em execução), BLOCKED (impedimento concreto), READY FOR REVIEW (verificado e submetido à revisão) e APPROVED (aceite formal do proprietário). As decisões previamente aprovadas na baseline mantêm seus próprios estados. A inspeção acadêmica e o contexto de produto desta fase documentam insumos para F00 e F01, sem atribuir aceite retroativo.
 

@@ -6,11 +6,13 @@ repos:
         entry: .venv/Scripts/python.exe -m ruff check
         language: system
         types: [python]
+        exclude: ^scripts/discovery/
       - id: ruff-format
         name: Ruff format
         entry: .venv/Scripts/python.exe -m ruff format --check
         language: system
         types: [python]
+        exclude: ^scripts/discovery/
       - id: pytest
         name: Pytest
         entry: .venv/Scripts/python.exe -m pytest

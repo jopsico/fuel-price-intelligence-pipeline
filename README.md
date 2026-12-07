@@ -6,7 +6,7 @@ FPIP is an individual data engineering project for comparing retail vehicle fuel
 
 The planned pipeline uses Python and CSV, JSON, and Parquet, with zero financial cost. Python 3.13.2 is preferred pending dependency compatibility checks. The academic submission requires at least 10,000 extracted rows and is due on 10 December 2026.
 
-**Project status.** The owner approved the F04 design on 6 December 2026. The repository bootstrap exposes package help and version information.
+**Project status.** The owner approved F06.6 on 7 December 2026. F06.7 is ready for review after local reproducibility checks.
 
 ## Português
 
@@ -14,7 +14,7 @@ O FPIP é um projeto individual de Engenharia de Dados para comparar preços de 
 
 O pipeline planejado usa Python e os formatos CSV, JSON e Parquet, com custo de R$ 0. Python 3.13.2 é a versão preferencial, condicionada à compatibilidade das dependências. A entrega acadêmica exige pelo menos 10.000 linhas na extração e vence em 10/12/2026.
 
-**Estado do projeto.** O proprietário aprovou o desenho da F04 em 06/12/2026. O bootstrap oferece ajuda e versão do pacote.
+**Estado do projeto.** O proprietário aprovou a F06.6 em 07/12/2026. A F06.7 aguarda revisão após as verificações locais de reprodução.
 
 ### Bootstrap no Windows / Windows bootstrap
 
@@ -53,9 +53,11 @@ Com os snapshots já presentes no manifesto de aquisição, execute o ETL no amb
 
 `fpip run` é equivalente. O ponteiro `data/processed/current.json` indica a versão local validada. Os cinco produtos e o manifesto ficam em `data/processed/versions/<run_id>/`. Os eventos ficam em `reports/execution/`. Use `fpip run --help` para consultar as opções de configuração.
 
-### Instalação limpa no Windows
+### Instalação limpa no Windows / Clean installation on Windows
 
 Em um clone privado, use o Python 3.13.2 e instale as dependências em um ambiente virtual separado. As ferramentas acadêmicas são opcionais para esta verificação.
+
+Use Python 3.13.2 in a private clone and install the locked dependencies in a separate virtual environment. The commands build and install the wheel, check the CLI and run the synthetic project tests.
 
 ```powershell
 python -m venv .venv
@@ -84,4 +86,4 @@ dvc pull -- data/raw/anp/ca-2025-01.zip.dvc data/raw/anp/ca-2025-02.zip.dvc data
 dvc repro --force --no-run-cache reproduce
 ```
 
-Confira os SHA-256 restaurados com o manifesto de aquisição antes da execução. O estágio local escreve as versões e o ponteiro em `data/reproduction/published/` e os eventos em `data/reproduction/events/`. A reprodução forçada gera UUIDs e hashes de artefatos novos. Compare o conteúdo e os esquemas dos produtos, descontando os campos variáveis de execução. Use `dvc pull reproduce` para restaurar os artefatos referenciados pelo lock, quando disponíveis no armazenamento privado.
+Confira os SHA-256 restaurados com o manifesto de aquisição antes da execução. O estágio local escreve as versões e o ponteiro em `data/reproduction/published/` e os eventos em `data/reproduction/events/`. A reprodução forçada gera UUIDs e hashes de artefatos novos. Para comparar com uma referência privada, execute `python scripts/verify_reproduction.py <pasta-publicada-de-referência> data/reproduction/published`. Use `dvc pull reproduce` para restaurar os artefatos referenciados pelo lock, quando disponíveis no armazenamento privado.
