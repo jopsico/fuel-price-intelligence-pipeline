@@ -1,6 +1,10 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches-ignore: [qa/f07-regression]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
