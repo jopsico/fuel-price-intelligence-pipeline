@@ -1,0 +1,5 @@
+outs:
+- md5: 6030194bfc346e4b79ea85e3ab23c730
+  size: 2470039
+  hash: md5
+  path: municipalities.json

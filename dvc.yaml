@@ -1,0 +1,23 @@
+stages:
+  reproduce:
+    cmd: >-
+      python -m fpip run --root . --mode local --input data/raw
+      --manifest reports/discovery/acquisition_manifest.json
+      --output data/reproduction/published --log-dir data/reproduction/events
+      --log-level INFO --start-month ${reproduction.start_month} --end-month ${reproduction.end_month}
+    deps:
+      - src/fpip
+      - pyproject.toml
+      - requirements-windows-py313.txt
+      - reports/discovery/acquisition_manifest.json
+      - data/raw/anp/ca-2025-01.zip
+      - data/raw/anp/ca-2025-02.zip
+      - data/raw/anp/ca-2026-01.zip
+      - data/raw/bcb/ipca_2025-01_2026-06.json
+      - data/raw/ibge/municipalities.json
+    params:
+      - reproduction.start_month
+      - reproduction.end_month
+    outs:
+      - data/reproduction/published/versions
+      - data/reproduction/published/current.json

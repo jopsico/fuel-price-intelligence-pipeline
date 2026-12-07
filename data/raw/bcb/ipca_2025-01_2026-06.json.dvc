@@ -1,0 +1,5 @@
+outs:
+- md5: 56fd0d83c4e112fd2ea6f15d1c8fe14d
+  size: 668
+  hash: md5
+  path: ipca_2025-01_2026-06.json

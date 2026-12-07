@@ -52,3 +52,36 @@ Com os snapshots já presentes no manifesto de aquisição, execute o ETL no amb
 ```
 
 `fpip run` é equivalente. O ponteiro `data/processed/current.json` indica a versão local validada. Os cinco produtos e o manifesto ficam em `data/processed/versions/<run_id>/`. Os eventos ficam em `reports/execution/`. Use `fpip run --help` para consultar as opções de configuração.
+
+### Instalação limpa no Windows
+
+Em um clone privado, use o Python 3.13.2 e instale as dependências em um ambiente virtual separado. As ferramentas acadêmicas são opcionais para esta verificação.
+
+```powershell
+python -m venv .venv
+$p = (Resolve-Path .venv/Scripts/python.exe).Path
+& $p -m pip install -c requirements-windows-py313.txt build setuptools pytest pytest-cov ruff
+& $p -m build --no-isolation
+$wheel = Get-ChildItem dist/fpip-*.whl | Select-Object -First 1
+& $p -m pip install -c requirements-windows-py313.txt $wheel.FullName
+& $p -c "import fpip; print(fpip.__file__)"
+& .venv/Scripts/fpip.exe --version
+& $p -m pip check
+& $p -m pytest --cov=fpip --cov-branch --cov-fail-under=90
+```
+
+Com um repositório de wheels privado já preparado, acrescente `--no-index --find-links <diretório>` às duas instalações por pip. O teste usa fixtures sintéticas e dispensa os notebooks e snapshots privados.
+
+### Restauração e reprodução com DVC
+
+Em um clone separado com acesso ao armazenamento privado já provisionado, instale o DVC com as restrições Windows e ative a mesma venv que contém o FPIP. Substitua o caminho do exemplo pelo caminho privado autorizado.
+
+```powershell
+& .venv/Scripts/python.exe -m pip install -c requirements-windows-py313.txt dvc
+. .venv/Scripts/Activate.ps1
+dvc remote add --local -d fpip-local '<diretório privado fora do clone>'
+dvc pull -- data/raw/anp/ca-2025-01.zip.dvc data/raw/anp/ca-2025-02.zip.dvc data/raw/anp/ca-2026-01.zip.dvc data/raw/bcb/ipca_2025-01_2026-06.json.dvc data/raw/ibge/municipalities.json.dvc
+dvc repro --force --no-run-cache reproduce
+```
+
+Confira os SHA-256 restaurados com o manifesto de aquisição antes da execução. O estágio local escreve as versões e o ponteiro em `data/reproduction/published/` e os eventos em `data/reproduction/events/`. A reprodução forçada gera UUIDs e hashes de artefatos novos. Compare o conteúdo e os esquemas dos produtos, descontando os campos variáveis de execução. Use `dvc pull reproduce` para restaurar os artefatos referenciados pelo lock, quando disponíveis no armazenamento privado.

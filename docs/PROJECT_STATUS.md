@@ -12,15 +12,15 @@
 | F03 — engenharia de requisitos | APPROVED | 28 PASS documentais e aceite formal pelo proprietário em 05/12/2026. |
 | F04 — desenho do sistema | APPROVED | 29 critérios documentais PASS. Aceite do proprietário registrado em 06/12/2026, incluindo DEC042–DEC046. [Relatório](architecture/F04_SYSTEM_DESIGN_REPORT.md) |
 | F05 — preparação do ambiente | APPROVED | 21 PASS locais. Aceite formal do proprietário em 06/12/2026. [Relatório](architecture/F05_REPOSITORY_BOOTSTRAP_REPORT.md) |
-| F06 — implementação | IN PROGRESS | F06.6 autorizada pelo proprietário em 07/12/2026 após aceite da F06.5. |
+| F06 — implementação | IN PROGRESS | F06.7 autorizada pelo proprietário em 07/12/2026 após aceite da F06.6. |
 | F06.0 — infraestrutura central | APPROVED | 15 PASS e aceite formal do proprietário em 06/12/2026. [Relatório](implementation/F06_0_CORE_INFRASTRUCTURE_REPORT.md) |
 | F06.1 — extração | APPROVED | 20 PASS, 1.241.732 registros extraídos e aceite formal do proprietário em 06/12/2026. [Relatório](implementation/F06_1_EXTRACTION_REPORT.md) |
 | F06.2 — validação e normalização | APPROVED | Aceite formal do proprietário em 06/12/2026. A evidência técnica registra 20 PASS, 114 testes, cobertura de 91,8355%, 1.227.029 normalizados e 9.114 rejeitados por falta de conteúdo. [Relatório](implementation/F06_2_VALIDATION_NORMALIZATION_REPORT.md) |
 | F06.3 — integração | APPROVED | Aceite formal do proprietário em 06/12/2026. A verificação registrou 21 PASS, 139 testes, cobertura de 92,05269868% e 1.227.029 observações integradas. [Relatório](implementation/F06_3_DATA_INTEGRATION_REPORT.md) |
 | F06.4 — indicadores | APPROVED | Aceite formal do proprietário em 07/12/2026. A verificação técnica de 06/12 registrou 20 PASS, 158 testes e cobertura de 92,89481849%. [Relatório](implementation/F06_4_ANALYTICAL_PRODUCTS_REPORT.md) |
 | F06.5 — carga | APPROVED | Aceite formal do proprietário em 07/12/2026. A verificação técnica registrou 24 PASS, 181 testes, cobertura de 92,28841871% e duas execuções integrais determinísticas. [Relatório](implementation/F06_5_LOAD_END_TO_END_REPORT.md) |
-| F06.6 — demonstrações acadêmicas | READY FOR REVIEW | Remediação de 07/12/2026 com 18 PASS. As quatro mudanças A → B aprovadas pelo proprietário foram demonstradas e a matriz tem 195 conteúdos integrais. Aguarda aceite formal da fase. [Remediação final](implementation/F06_6_ACADEMIC_DEMONSTRATIONS_REPORT.md#remediação-final--07122026) |
-| F06.7 — reprodução e controles | PENDING | Aguarda autorização do proprietário. |
+| F06.6 — demonstrações acadêmicas | APPROVED | Aceite formal do proprietário em 07/12/2026, com 18 PASS, 198 testes do projeto, 43 casos acadêmicos e 195 conteúdos integrais. [Remediação final](implementation/F06_6_ACADEMIC_DEMONSTRATIONS_REPORT.md#remediação-final--07122026) |
+| F06.7 — reprodução e controles | IN PROGRESS | Autorizada pelo proprietário em 07/12/2026. |
 | Conteúdos e requisitos da entrega implementada | PENDING | A matriz contém aplicações e evidências futuras. |
 | Verificações posteriores | PENDING | Interpretador selecionado na interface do VS Code, execução remota da CI e restauração dos cinco snapshots. As ferramentas locais usaram o executável explícito da .venv. |
 

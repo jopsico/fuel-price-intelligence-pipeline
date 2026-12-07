@@ -1,0 +1,4 @@
+/reports/discovery/acquisition_manifest.json text eol=lf
+/src/fpip/** text eol=lf
+/pyproject.toml text eol=lf
+/requirements-windows-py313.txt text eol=lf

@@ -93,3 +93,9 @@ O proprietário aprovou individualmente as quatro mudanças abaixo na autorizaç
 | DEC048 | C-DAD-060 | A | B | Máscara em identificadores fictícios com re.sub, delimitadores adversos e preservação do texto adjacente. |
 | DEC049 | C-OO-021 | A | B | Normalização de localidades sintéticas por compreensão de lista, com ordem, cardinalidade e ausências. |
 | DEC050 | C-PAC-010 | A | B | os.getenv e os.environ[] em ambiente isolado, com ausência, padrão e KeyError. |
+
+## F06.6 e F06.7 · Aceite e autorização em 07/12/2026
+
+O proprietário aprovou formalmente a F06.6 com 18 PASS, 198 testes do projeto aprovados, 43 casos acadêmicos verificados e 195 das 208 competências integrais. A matriz preserva o retrato dessa verificação no relatório da fase.
+
+O proprietário autorizou a F06.7 com versionamento Git e commits reais, remoto Git exclusivamente privado local, configuração definitiva do DVC conforme DEC045, versionamento e restauração local dos snapshots e acesso à internet restrito a dependências e hooks necessários. Publicação externa, push para o GitHub e execução remota de workflows seguem sujeitos a autorização posterior.

@@ -61,7 +61,7 @@ dist/
 !/data/analytics/**/.gitignore
 !/data/analytics/**/README.md
 
-# Amostras locais de descoberta. Relatórios e agregados ficam fora dessas regras.
+# Amostras e agregados reais de descoberta ficam locais.
 /reports/discovery/**/raw_sample.*
 /reports/discovery/*.json
 !/reports/discovery/acquisition_manifest.json
