@@ -24,7 +24,16 @@ def test_recovery(tmp_path):
 
     def run():
         return subprocess.run(
-            [sys.executable, "-m", "fpip", "run", "--root", str(tmp_path), "--mode", "local"],
+            [
+                sys.executable,
+                "-m",
+                "fpip",
+                "run",
+                "--root",
+                str(tmp_path),
+                "--mode",
+                "local",
+            ],
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -57,7 +66,9 @@ def test_recovery(tmp_path):
         for line in path.read_text(encoding="utf-8").splitlines()
     ]
     assert any(e["task"] == "extract" and e["status"] == "failed" for e in events)
-    assert "extract" in failure.stderr and "IntegrityError" in failure.stderr, failure.stderr
+    assert "extract" in failure.stderr and "IntegrityError" in failure.stderr, (
+        failure.stderr
+    )
 
     source.write_bytes(original)
     assert hashlib.sha256(source.read_bytes()).hexdigest() == entry["sha256"]
