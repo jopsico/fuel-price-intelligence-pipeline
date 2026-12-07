@@ -21,9 +21,12 @@
 | F06.5 — carga | APPROVED | Aceite formal do proprietário em 07/12/2026. A verificação técnica registrou 24 PASS, 181 testes, cobertura de 92,28841871% e duas execuções integrais determinísticas. [Relatório](implementation/F06_5_LOAD_END_TO_END_REPORT.md) |
 | F06.6 — demonstrações acadêmicas | APPROVED | Aceite formal do proprietário em 07/12/2026, com 18 PASS, 198 testes do projeto, 43 casos acadêmicos e 195 conteúdos integrais. [Remediação final](implementation/F06_6_ACADEMIC_DEMONSTRATIONS_REPORT.md#remediação-final--07122026) |
 | F06.7 — reprodução e controles | APPROVED | Aceite formal do proprietário em 07/12/2026, com 16 PASS e baseline `977a869`. [Relatório](implementation/F06_7_REPRODUCIBILITY_ENGINEERING_REPORT.md) |
-| F07 — garantia de qualidade e CI remota | BLOCKED | Repositório GitHub privado e vazio. Push suspenso por endereço de autoria de visibilidade não confirmada no histórico. Franquia disponível de Actions ainda não confirmada. [Relatório](quality/F07_QUALITY_ASSURANCE_REPORT.md) |
+| F07 — garantia de qualidade e CI remota | APPROVED | Aceite formal do proprietário em 07/12/2026, com 16 PASS, CI Windows/Linux e 206 de 208 competências integrais. [Relatório](quality/F07_QUALITY_ASSURANCE_REPORT.md) |
+| F08 — auditoria final | APPROVED | Aceite formal do proprietário em 07/12/2026, com oito critérios PASS. [Relatório](quality/F08_FINAL_AUDIT_REPORT.md) |
+| F09.1 — preparação da publicação | READY FOR REVIEW | Sete PASS. PRIVATE e Wiki desabilitada comprovados. TA-048 evidenciado. A liberação exige decisão sobre materiais históricos fora da autorização e aceite do proprietário. [Relatório](quality/F09_1_PUBLICATION_READINESS_REPORT.md) |
+| F09.2 — publicação e submissão | PENDING | Aguarda autorização. Submissão acadêmica até 10/12/2026. |
 | Conteúdos e requisitos da entrega implementada | PENDING | A matriz contém aplicações e evidências futuras. |
-| Verificações posteriores | PENDING | Execução da CI no GitHub e resolução Linux em F07. URL e referência da entrega em F09 mediante autorização. A seleção do interpretador na interface do VS Code continua NOT VERIFIED. |
+| Verificações posteriores | PENDING | C-QA-002, C-QA-010 e evidências de publicação e submissão seguem para a F09.2. A seleção do interpretador na interface do VS Code continua NOT VERIFIED. |
 
 Estados permitidos: PENDING (aguarda início ou decisão), IN PROGRESS (em execução), BLOCKED (impedimento concreto), READY FOR REVIEW (verificado e submetido à revisão) e APPROVED (aceite formal do proprietário). As decisões previamente aprovadas na baseline mantêm seus próprios estados. A inspeção acadêmica e o contexto de produto desta fase documentam insumos para F00 e F01, sem atribuir aceite retroativo.
 

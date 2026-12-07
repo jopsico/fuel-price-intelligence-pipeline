@@ -6,6 +6,10 @@ Executar testes unitários, parametrizados e de exceção sobre fixtures pequena
 
 A F07 reconciliou os 63 IDs com evidências históricas e verificações complementares. A reconciliação registra as lacunas de CI, documentação e entrega. [Resultado por ID](../quality/F07_ACCEPTANCE_RECONCILIATION.md)
 
+A F08 confirmou a contagem e a correspondência dos 63 IDs com a reconciliação final da F07. TA-027, TA-029 e TA-048 seguem parciais para a F09. TA-031 permanece condicional à priorização de um painel. [Condições de encerramento](../quality/F08_FINAL_AUDIT_REPORT.md#auditoria-acadêmica)
+
+A F09.1 evidenciou TA-048 com a recuperação sintética em ambiente limpo, o roteiro bilíngue e a reprodução integral anteriormente verificada na F06.7. TA-027 e TA-029 continuam parciais à espera das evidências de publicação e submissão. [Relatório F09.1](../quality/F09_1_PUBLICATION_READINESS_REPORT.md)
+
 | ID | Requisito | Tipo | Cenário e oráculo observável |
 | --- | --- | --- | --- |
 | TA-001 | RF-001 | Integração | Simular GET 200 nas APIs e indisponibilidade ANP. Com ZIP autorizado registrar a alternativa e ler três fontes. Sem original válido, falhar na aquisição. |

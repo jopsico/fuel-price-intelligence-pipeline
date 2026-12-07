@@ -11,9 +11,10 @@ A numeração é a definida pelo proprietário. Cada transição exige revisão 
 | F04 | System Design | Desenho do sistema e contratos. |
 | F05 | Repository Bootstrap | Repositório e ambiente reproduzíveis. |
 | F06 | Implementation | ETL com evidências de execução. |
-| F07 | Quality Assurance | Testes e controles de qualidade. |
-| F08 | Final Audit | Auditoria acadêmica e técnica. |
-| F09 | Publication & Delivery | Publicação autorizada e submissão. |
+| F07 | Quality Assurance | APPROVED pelo proprietário em 07/12/2026, com 16 PASS e CI Windows/Linux. [Relatório F07](quality/F07_QUALITY_ASSURANCE_REPORT.md) |
+| F08 | Final Audit | APPROVED pelo proprietário em 07/12/2026, com oito critérios PASS. [Relatório F08](quality/F08_FINAL_AUDIT_REPORT.md) |
+| F09.1 | Publication Readiness | READY FOR REVIEW, sete PASS. Exposição prematura contida, Wiki desabilitada e TA-048 evidenciado. A decisão sobre materiais históricos precede a liberação. [Relatório F09.1](quality/F09_1_PUBLICATION_READINESS_REPORT.md) |
+| F09.2 | Publication & Delivery | Aguarda autorização para publicação, comprovação de C-QA-002/C-QA-010 e submissão até 10/12/2026. |
 
 ## Detalhamento de F02
 

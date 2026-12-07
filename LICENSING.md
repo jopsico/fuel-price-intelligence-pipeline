@@ -1,0 +1,5 @@
+# Escopo da licença / License scope
+
+A licença MIT em [LICENSE](LICENSE) aplica-se exclusivamente ao código próprio do FPIP, incluindo scripts, testes sintéticos e código original das demonstrações. O titular é identificado pela conta confirmada `jopsico`. Dependências e Actions conservam suas licenças. Dados ANP, IBGE e BCB, snapshots, derivados reais, documentação de terceiros e notebooks e materiais do professor estão fora da concessão. As atribuições e as restrições de redistribuição constam no [catálogo de fontes](docs/discovery/SOURCE_CATALOG.md).
+
+The MIT license in [LICENSE](LICENSE) applies exclusively to original FPIP code, including scripts, synthetic tests, and original demonstration code. The copyright holder is identified by the confirmed account `jopsico`. Dependencies and Actions retain their licenses. ANP, IBGE and BCB data, snapshots, real derivatives, third-party documentation, and instructor notebooks and materials are outside the grant. Attribution and redistribution conditions are recorded in the [source catalog](docs/discovery/SOURCE_CATALOG.md).

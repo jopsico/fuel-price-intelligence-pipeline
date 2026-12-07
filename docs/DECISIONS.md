@@ -105,3 +105,15 @@ O proprietário autorizou a F06.7 com versionamento Git e commits reais, remoto 
 O proprietário aprovou a F06.7 com 16 PASS e autorizou o encerramento da F06. A baseline `977a869` tinha árvore limpa, 198 testes de projeto, 43 casos acadêmicos, 92,37830320% de cobertura com ramificações, 204 competências integrais, quatro adiadas, cinco snapshots restaurados e cinco produtos reproduzidos pelo DVC. [Relatório de reprodução](implementation/F06_7_REPRODUCIBILITY_ENGINEERING_REPORT.md)
 
 O proprietário autorizou a F07, com repositório GitHub exclusivamente privado, envio do código e da documentação revisados, execução de GitHub Actions, branch isolada para regressão controlada e commits corretivos. A autorização exclui publicação pública, envio de datasets reais, DVC externo, custos adicionais e abertura da F08. Qualquer conteúdo proibido encontrado no histórico suspende o push. Saneamento destrutivo requer autorização específica.
+
+## F07 e F08 · Aceite e autorização em 07/12/2026
+
+O proprietário aprovou formalmente a F07 com 16 PASS, 0 FAIL e 0 NOT VERIFIED. A CI final aprovou a main privada `db46645` em Windows e Linux, com 92,38% de cobertura combinada. [Relatório F07](quality/F07_QUALITY_ASSURANCE_REPORT.md)
+
+O proprietário autorizou a F08 para auditoria final acadêmica, técnica e de publicação, com correções documentais inequívocas e preparação do plano da F09. A F09, a publicação, o push e novas execuções de CI dependem de autorização posterior. [Relatório F08](quality/F08_FINAL_AUDIT_REPORT.md)
+
+## F08 e F09.1 · Aceite e autorização em 07/12/2026
+
+O proprietário aprovou formalmente a F08 com oito critérios PASS e autorizou exclusivamente a preparação da F09. O destino aprovado é o repositório existente `jopsico/fuel-price-intelligence-pipeline`. A licença MIT foi aprovada exclusivamente para código próprio. Dados reais brutos e derivados permanecem privados. O prazo acadêmico é 10/12/2026. Push, alteração de visibilidade, workflows, submissão e F09.2 dependem de autorização posterior.
+
+Na inspeção inicial da F09.1, o GitHub informou visibilidade PUBLIC, confirmada por consulta anônima. O proprietário esclareceu que fez manualmente a alteração prematura e que restaurou PRIVATE. A revisão confirmou PRIVATE com autenticação e HTTP 404 na consulta anônima. O proprietário autorizou preparar os resumos nacionais inventariados, sujeitos à revisão de direitos, granularidade e contexto. Agregados fora da seleção permanecem pendentes de decisão. [Relatório F09.1](quality/F09_1_PUBLICATION_READINESS_REPORT.md)

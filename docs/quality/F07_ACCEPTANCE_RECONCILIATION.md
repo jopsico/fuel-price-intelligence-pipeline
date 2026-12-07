@@ -1,6 +1,6 @@
 # Reconciliação dos 63 critérios práticos
 
-A revisão de 07/12/2026 vinculou os 63 critérios existentes a evidências e pendências. **55 evidenciados, 7 parciais e 1 condicional.** O aceite formal de requisitos permanece no processo do projeto. [Cenários e oráculos originais](../requirements/ACCEPTANCE_CRITERIA.md) · [Resultados da F07](F07_QUALITY_ASSURANCE_REPORT.md)
+A revisão de 07/12/2026 vinculou os 63 critérios a evidências e pendências. Após a comprovação de TA-048 na F09.1, o balanço é **60 evidenciados, dois parciais e um condicional**. O aceite formal de requisitos permanece no processo do projeto. [Cenários e oráculos originais](../requirements/ACCEPTANCE_CRITERIA.md) · [Resultados da F07](F07_QUALITY_ASSURANCE_REPORT.md)
 
 | ID | Evidência | Referência e condição |
 | --- | --- | --- |
@@ -30,8 +30,8 @@ A revisão de 07/12/2026 vinculou os 63 critérios existentes a evidências e pe
 | TA-024 | EVIDENCIADO | test_failure_preserves_published_version e F06.5 AC10/AC11. Interrupção e nova tentativa íntegra. |
 | TA-025 | EVIDENCIADO | test_decorator_preserves_metadata_and_execution_contract, test_fatal_failure_stops_dependent_tasks_and_keeps_cause e test_logging_com_duas_instancias_e_sigilo. |
 | TA-026 | EVIDENCIADO | F06.7 AC05–AC09. Duas revisões fictícias, recuperação da primeira, cinco snapshots e acesso privado local. |
-| TA-027 | PARCIAL | F06.6/F06.7 verificaram 204 de 208. Quatro IDs seguem pendentes na matriz. |
-| TA-028 | PARCIAL | Sete caminhos fictícios excluídos e push bloqueado na F07. Falta conferir a distribuição saneada e autorizar o envio. |
+| TA-027 | PARCIAL | 206 de 208 competências integrais. Entrega e referência publicada aguardam a F09. |
+| TA-028 | EVIDENCIADO | Histórico original preservado. Cópia saneada com árvores equivalentes, revisão Git e push privado autorizado. |
 | TA-029 | PARCIAL | F06.7 conferiu a instalação Windows pelo guia. URL de publicação e comprovante do portal pertencem à F09. |
 | TA-030 | EVIDENCIADO | F06.4. DP-05 reconciliou 22.139 sinais nacionalmente e na soma por UF e competência. test_iqr_reconciliation_by_uf_keeps_unlinked_signals_and_one_incidence. |
 | TA-031 | CONDICIONAL | Painel opcional condicionado à priorização. Nenhuma execução exigida nesta fase. |
@@ -45,16 +45,16 @@ A revisão de 07/12/2026 vinculou os 63 critérios existentes a evidências e pe
 | TA-039 | EVIDENCIADO | F06.7 e F07. Baseline 92,37830320%. Prova isolada com 100 linhas: 89 retornou 2, 90 retornou 0. Cenários funcionais documentados na suíte. |
 | TA-040 | EVIDENCIADO | test_real_cli_composition_reloads_products_and_repeats_on_fixtures e test_fatal_failure_stops_dependent_tasks_and_keeps_cause. Sequência de eventos, interrupção e dependentes. |
 | TA-041 | EVIDENCIADO | F07. Mesma fixture em duas raízes distintas com espaços. CLI e comparação de cinco produtos passaram, com 3/28/24/5/116 linhas por DP-01 a DP-05. |
-| TA-042 | EVIDENCIADO | F07. Auditoria do histórico, exclusões verificadas com sentinelas fictícias e push suspenso diante de metadado pessoal sem autorização de envio. |
+| TA-042 | EVIDENCIADO | Sentinelas excluídas e envio do histórico bloqueado até o saneamento. CI usou somente fixtures sintéticas. |
 | TA-043 | EVIDENCIADO | test_logging_com_duas_instancias_e_sigilo, test_fatal_failure_stops_dependent_tasks_and_keeps_cause e testes de entrada passiva em tests/test_academic_contracts.py. |
-| TA-044 | PARCIAL | Windows em F06.7 e na fixture F07. Equivalência e execução Linux aguardam CI. |
+| TA-044 | EVIDENCIADO | [Main](https://github.com/jopsico/fuel-price-intelligence-pipeline/actions/runs/47916572563): Python 3.13.2, instalação e oráculos sintéticos passaram em Windows e Linux. Um caso exclusivo de Windows é ignorado no Linux. |
 | TA-045 | EVIDENCIADO | F06.5 AC17. Relógio monotônico do início à publicação, com máquina e concorrência registradas. |
 | TA-046 | EVIDENCIADO | F06.5 AC17. Medição de working set com psutil. As tarefas do ETL executaram no mesmo processo. |
-| TA-047 | PARCIAL | Reprodução local já demonstrada com custo incremental zero. Uso disponível da franquia GitHub segue sem confirmação na conta. |
-| TA-048 | PARCIAL | F06.7 seguiu guia Windows, restaurou os snapshots e conferiu os cinco produtos. Falta evidência separada do roteiro completo em ambos os idiomas. |
+| TA-047 | EVIDENCIADO | DVC e ETL locais já demonstrados. CI privada executada com runners padrão e orçamento zero dentro da franquia confirmada por capturas fornecidas pelo proprietário. |
+| TA-048 | EVIDENCIADO | F09.1 validou em ambiente limpo o roteiro comum aos dois idiomas, incluindo instalação, CLI, cinco saídas sintéticas e recuperação após falha. F06.7 comprova restauração e reprodução integral autorizada. [Relatório e evidência](F09_1_PUBLICATION_READINESS_REPORT.md#reprodução-integração-e-f092) |
 | TA-049 | EVIDENCIADO | F06.7 AC11. Sdist/wheel isolados, instalação limpa e execução fora do clone. |
 | TA-050 | EVIDENCIADO | F06.5 AC09–AC11 e test_compare_and_swap_and_exclusive_lock. Concorrente obsoleto e preservação da versão válida. |
-| TA-051 | PARCIAL | F06.7 comprovou bloqueio e correção por hook. Na F07 a fixture de regressão falhou e passou no Windows. Faltam as execuções remotas das duas revisões. |
+| TA-051 | EVIDENCIADO | F06.7 comprovou o hook local. Na F07, a [CI rejeitou a regressão](https://github.com/jopsico/fuel-price-intelligence-pipeline/actions/runs/47899001731) e [aprovou a correção](https://github.com/jopsico/fuel-price-intelligence-pipeline/actions/runs/47916101508). |
 | TA-052 | EVIDENCIADO | F06.7 AC08/AC16. Cinco SHA-256 conferidos contra manifesto. |
 | TA-053 | EVIDENCIADO | F02.3, F06.2 e F06.5 AC14/AC15. Três contagens estruturais e 1.236.143 = 1.227.029 + 9.114. |
 | TA-054 | EVIDENCIADO | F02.4 e F06.3. Dimensão, alias, 419 chaves e reconciliação territorial. |

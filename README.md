@@ -1,89 +1,175 @@
-# Fuel Price Intelligence Pipeline (FPIP)
+# Fuel Price Intelligence Pipeline
 
-## English
+**Português** · [English](README.en.md)
 
-FPIP is an individual data engineering project for comparing retail vehicle fuel prices across Brazil, with an analytical focus on Ceará and the Northeast. Its scope covers January 2025 through June 2026. The selected sources are ANP fuel-price observations, IBGE municipal geography, and monthly IPCA inflation from the Central Bank of Brazil's SGS series 433.
+O FPIP é um pipeline de Engenharia de Dados de ponta a ponta, desenvolvido para a disciplina de Linguagens de Programação. Extrai, integra e publica preços observados de revenda para comparar combustíveis, meses e territórios. Vincula observações da ANP à geografia do IBGE e ao IPCA mensal, com contratos, linhagem e versões de publicação auditáveis.
 
-The planned pipeline uses Python and CSV, JSON, and Parquet, with zero financial cost. Python 3.13.2 is preferred pending dependency compatibility checks. The academic submission requires at least 10,000 extracted rows and is due on 10 December 2026.
+## Resultados nacionais · janeiro de 2025 a junho de 2026
 
-**Project status.** The owner approved F06.6 on 7 December 2026. F06.7 is ready for review after local reproducibility checks.
+Cobertura nacional da amostra pesquisada. Os tempos e a memória correspondem a duas execuções locais.
 
-## Português
+| Indicador | Resultado e universo |
+| --- | --- |
+| Extração | 1.241.732 registros extraídos: 1.236.143 observações ANP, 5.571 registros IBGE e 18 competências BCB/SGS. |
+| Integração | 1.227.029 observações integradas e 9.114 rejeições por ausência de conteúdo, do total de 1.236.143 registros ANP. |
+| Produtos | DP-01: 1.227.029 linhas. DP-02: 86.304. DP-03: 319.450. DP-04: 14.458. DP-05: 56.442 métricas, com eventos separados. |
+| Qualidade | 22.139 sinais IQR de preço de venda no universo ANP integrado. São alertas preservados no histórico. |
+| Etanol/gasolina | 594.990 observações candidatas: 536.196 em 268.098 pares completos posto–dia e 58.794 sem contraparte. |
+| Desempenho local | 267,105 s e 263,640 s, com picos de memória residente de 3,10 e 3,14 GiB, em Windows, Python 3.13.2 e i7-13620H. |
+| CI | Windows: 198 testes de projeto e 43 acadêmicos. Ubuntu 24.04: 197 de projeto e 43 acadêmicos, com um teste exclusivo de Windows ignorado. Cobertura combinada de 92,38% em ambos. |
 
-O FPIP é um projeto individual de Engenharia de Dados para comparar preços de revenda de combustíveis automotivos no Brasil, com foco analítico no Ceará e no Nordeste. O recorte vai de janeiro de 2025 a junho de 2026. As fontes selecionadas são a série de preços da ANP, a API de Localidades do IBGE e o IPCA mensal da série 433 do SGS/BCB.
+[Carga e desempenho](docs/implementation/F06_5_LOAD_END_TO_END_REPORT.md) · [CI](https://github.com/jopsico/fuel-price-intelligence-pipeline/actions/runs/47916572563)
 
-O pipeline planejado usa Python e os formatos CSV, JSON e Parquet, com custo de R$ 0. Python 3.13.2 é a versão preferencial, condicionada à compatibilidade das dependências. A entrega acadêmica exige pelo menos 10.000 linhas na extração e vence em 10/12/2026.
+## Arquitetura
 
-**Estado do projeto.** O proprietário aprovou a F06.6 em 07/12/2026. A F06.7 aguarda revisão após as verificações locais de reprodução.
-
-### Bootstrap no Windows / Windows bootstrap
-
-Crie o ambiente com Python 3.13.2. Os comandos abaixo usam o executável local diretamente. Create the environment with Python 3.13.2. The commands below call the local executable directly.
-
-```powershell
-& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install -c requirements-windows-py313.txt -e '.[dev,academic]'
-& .\.venv\Scripts\python.exe -m pip check
-& .\.venv\Scripts\python.exe -m fpip --help
-& .\.venv\Scripts\fpip.exe --version
-& .\.venv\Scripts\python.exe -m pytest
+```mermaid
+flowchart LR
+    subgraph Sources["Fontes oficiais"]
+        S["ANP · IBGE · BCB"] --> F["Observações, território e IPCA"]
+    end
+    subgraph Pipeline["ETL Python"]
+        E["Extração e integridade"] --> T["Transformação e linhagem"] --> L["Carga e validação"]
+    end
+    subgraph DVC["Reprodução DVC"]
+        D["Ponteiros e cache privado"] --> G["dvc repro"]
+    end
+    subgraph Outputs["Cinco produtos versionados"]
+        P["manifest.json / current.json"]
+        P --> A1["DP-01 · Histórico"]
+        P --> A2["DP-02 · Territórios"]
+        P --> A3["DP-03 · Bandeiras"]
+        P --> A4["DP-04 · Etanol e gasolina"]
+        P --> A5["DP-05 · Qualidade"]
+    end
+    F --> E
+    G -.-> E
+    L --> P
 ```
 
-- [Bootstrap do repositório / Repository bootstrap](docs/architecture/F05_REPOSITORY_BOOTSTRAP_REPORT.md)
-- [Desenho do sistema / System design](docs/architecture/F04_SYSTEM_DESIGN_REPORT.md)
-- [Relatório da F03 / Requirements report](docs/requirements/F03_REQUIREMENTS_REPORT.md)
-- [Especificação / Requirements specification](docs/requirements/REQUIREMENTS_SPECIFICATION.md)
-- [Relatório consolidado / Discovery report](docs/discovery/F02_5_DISCOVERY_REPORT.md)
-- [Integração e viabilidade / Integration and feasibility](docs/discovery/F02_4_INTEGRATION_FEASIBILITY_REPORT.md)
-- [Histórico das propostas e resoluções / Business proposal resolutions](docs/discovery/PENDING_BUSINESS_DECISIONS.md)
-- [Perfilamento / Data profiling](docs/discovery/F02_3_DATA_PROFILING_REPORT.md)
-- [Aquisição dos dados / Data acquisition](docs/discovery/F02_2_DATA_ACQUISITION_REPORT.md)
-- [Reconciliação da ANP / ANP reconciliation](docs/discovery/F02_1_SOURCE_RECONCILIATION.md)
-- [Catálogo de fontes / Source catalog](docs/discovery/SOURCE_CATALOG.md)
-- [Requisitos acadêmicos / Academic requirements](docs/ACADEMIC_REQUIREMENTS.md)
-- [Estado do projeto / Project status](docs/PROJECT_STATUS.md)
+O pacote Python 3.13.2 usa PyArrow para Parquet, CSV e JSON para interoperabilidade e `Decimal` para os cálculos monetários. A extração valida a revisão dos snapshots e sua integridade. A transformação normaliza e junta as fontes, separa rejeições de alertas e calcula indicadores. A carga valida contratos e hashes antes de promover o ponteiro da versão. O DVC versiona os insumos e chama o mesmo ETL offline. A CI verifica o wheel e as fixtures no Windows e no Ubuntu 24.04.
 
-### Execução integral local / Full local run
+## Fontes e atribuição
 
-Com os snapshots já presentes no manifesto de aquisição, execute o ETL no ambiente existente. With the snapshots already present, run the ETL in the existing environment.
+- **ANP** — Série Histórica de Preços de Combustíveis, observações de revenda em ZIPs semestrais. [Série oficial](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis)
+- **IBGE** — API de Localidades, códigos de municípios, UFs e regiões. [Documentação oficial](https://servicodados.ibge.gov.br/api/docs/localidades)
+- **IBGE / Banco Central do Brasil** — IPCA mensal produzido pelo IBGE e disponibilizado pelo BCB no SGS 433. [Ficha oficial](https://www3.bcb.gov.br/sgspub/consultarmetadados/consultarMetadadosSeries.do?method=consultarMetadadosSeriesInternet&hdOidSerieSelecionada=433)
 
-```powershell
-& .\.venv\Scripts\python.exe -m fpip run
+## Produtos e interpretação
+
+| Produto | Saída | Finalidade |
+| --- | --- | --- |
+| DP-01 | `prices/*.parquet` | Histórico integrado por observação, com linhagem e diagnósticos. |
+| DP-02 | `territorial.csv` | Indicadores mensais territoriais por produto, unidade e ponderação. |
+| DP-03 | `brands.csv` | Indicadores por bandeira literal e recorte territorial. |
+| DP-04 | `ethanol_gasoline.csv` | Média das razões por posto–dia e razão das médias por município–mês. |
+| DP-05 | `quality.json` | Métricas de qualidade e registros operacionais separados. |
+
+As comparações usam a amostra observada. As médias por observação e equiponderadas por município usam denominadores distintos. O IPCA nacional compõe os fatores mensais até a base de junho de 2026. Sinais IQR são diagnósticos e permanecem no histórico. O cadastro territorial é o snapshot disponível na aquisição, com vigência histórica não confirmada. A ausência de preço de compra impede estimar margens. As razões etanol/gasolina comparam preços e não medem eficiência veicular. As evidências técnicas registram validação dos cinco produtos, equivalência lógica entre execuções e cobertura acima do limiar de 90%.
+
+## Instalação e reprodução
+
+Use **Python 3.13.2** em ambiente virtual separado. O Windows aplica as restrições transitivas verificadas. No Linux, o pacote declara as versões diretas. Execute a partir da raiz do clone.
+
+```text
+git clone https://github.com/jopsico/fuel-price-intelligence-pipeline.git
+cd fuel-price-intelligence-pipeline
 ```
 
-`fpip run` é equivalente. O ponteiro `data/processed/current.json` indica a versão local validada. Os cinco produtos e o manifesto ficam em `data/processed/versions/<run_id>/`. Os eventos ficam em `reports/execution/`. Use `fpip run --help` para consultar as opções de configuração.
-
-### Instalação limpa no Windows / Clean installation on Windows
-
-Em um clone privado, use o Python 3.13.2 e instale as dependências em um ambiente virtual separado. As ferramentas acadêmicas são opcionais para esta verificação.
-
-Use Python 3.13.2 in a private clone and install the locked dependencies in a separate virtual environment. The commands build and install the wheel, check the CLI and run the synthetic project tests.
-
 ```powershell
+python --version
 python -m venv .venv
-$p = (Resolve-Path .venv/Scripts/python.exe).Path
-& $p -m pip install -c requirements-windows-py313.txt build setuptools pytest pytest-cov ruff
-& $p -m build --no-isolation
-$wheel = Get-ChildItem dist/fpip-*.whl | Select-Object -First 1
-& $p -m pip install -c requirements-windows-py313.txt $wheel.FullName
-& $p -c "import fpip; print(fpip.__file__)"
-& .venv/Scripts/fpip.exe --version
-& $p -m pip check
-& $p -m pytest --cov=fpip --cov-branch --cov-fail-under=90
+.\.venv\Scripts\Activate.ps1
+python -m pip install -c requirements-windows-py313.txt -e . pytest==9.2.0
 ```
 
-Com um repositório de wheels privado já preparado, acrescente `--no-index --find-links <diretório>` às duas instalações por pip. O teste usa fixtures sintéticas e dispensa os notebooks e snapshots privados.
+```bash
+python3.13 --version
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e . pytest==9.2.0
+```
 
-### Restauração e reprodução com DVC
+```text
+python -m pip check
+python -m fpip --version
+python -m fpip run --help
+python -m pytest tests/test_load.py::test_real_cli_composition_reloads_products_and_repeats_on_fixtures -q
+python -m pytest -q -s docs/quality/ta048_recovery_probe.py
+```
 
-Em um clone separado com acesso ao armazenamento privado já provisionado, instale o DVC com as restrições Windows e ative a mesma venv que contém o FPIP. Substitua o caminho do exemplo pelo caminho privado autorizado.
+O segundo teste documenta a recuperação em uma área temporária. Ele cria uma versão válida, adultera um snapshot sintético, confere a divergência de SHA-256 e o erro de integridade na extração e a preservação do ponteiro e dos produtos anteriores, restaura a entrada e executa novamente a CLI. O novo manifesto identifica a versão anterior e os cinco produtos.
 
-```powershell
-& .venv/Scripts/python.exe -m pip install -c requirements-windows-py313.txt dvc
-. .venv/Scripts/Activate.ps1
-dvc remote add --local -d fpip-local '<diretório privado fora do clone>'
-dvc pull -- data/raw/anp/ca-2025-01.zip.dvc data/raw/anp/ca-2025-02.zip.dvc data/raw/anp/ca-2026-01.zip.dvc data/raw/bcb/ipca_2025-01_2026-06.json.dvc data/raw/ibge/municipalities.json.dvc
+O teste direcionado cria três fontes sintéticas, percorre a CLI e verifica os cinco produtos, a integridade e a repetição. É o caminho de reprodução para quem não tem acesso aos snapshots.
+
+### Dados reais com acesso autorizado
+
+Use os três ZIPs semestrais da ANP, a resposta nacional da API de Localidades do IBGE e a resposta SGS 433 de janeiro/2025 a junho/2026. Confira a proveniência, os nomes relativos, os tamanhos e os SHA-256 no [manifesto](reports/discovery/acquisition_manifest.json). Disponha as cópias autorizadas nos caminhos do manifesto sob `data/raw/`. Se um download oficial entregar bytes diferentes, trate-o como outra revisão. A revisão histórica verificada usou ZIPs ANP adquiridos manualmente diante do bloqueio HTTP observado.
+
+```text
+python -m fpip run --root . --mode local --input data/raw --manifest reports/discovery/acquisition_manifest.json --output data/processed --log-dir reports/execution --start-month 2025-01 --end-month 2026-06
+```
+
+Abra `data/processed/current.json` para encontrar o manifesto e os produtos em `data/processed/versions/`. Os eventos ficam em `reports/execution/`. Em caso de falha, consulte o diagnóstico e confira a revisão dos insumos antes de repetir. A versão publicada anterior continua disponível enquanto a nova tentativa não é promovida.
+
+### Aquisição oficial sem DVC
+
+Use o modo HTTP para obter os cinco insumos e executar o ETL em uma única chamada. O manifesto contém os três endereços HTTPS da ANP, a chamada nacional de municípios do IBGE e a consulta BCB/SGS 433 para janeiro/2025 a junho/2026. A CLI verifica os bytes e o SHA-256 e guarda as revisões em data/raw/revisions. Nenhuma credencial de dados ou configuração DVC é necessária.
+
+```text
+python -c "from pathlib import Path; Path('data/raw').mkdir(parents=True, exist_ok=True)"
+python -m fpip run --root . --mode http --input data/raw --manifest reports/discovery/acquisition_manifest.json --output data/processed --log-dir reports/execution --start-month 2025-01 --end-month 2026-06
+python -c "import json; from pathlib import Path; p=Path('data/processed'); print((p/json.loads((p/'current.json').read_text(encoding='utf-8'))['manifest']).read_text(encoding='utf-8'))"
+python -c "from pathlib import Path; import pyarrow.parquet as pq; f=next(Path('data/processed').glob('versions/*/prices/*.parquet')); print(pq.ParquetFile(f).metadata.num_rows)"
+```
+
+A aquisição atual só reproduz a revisão histórica se todos os hashes coincidirem. Se houver HTTP 403, consulte os links oficiais em um navegador normal e use o modo local com os arquivos verificados. Se os bytes divergirem, preserve os originais e registre outra revisão separadamente. Os snapshots históricos autorizados são uma alternativa offline, sujeitos às permissões e à autorização de compartilhamento.
+
+Para inspecionar a execução, abra data/processed/current.json e o manifesto da versão. Abra os três CSVs em um leitor tabular, quality.json como JSON e os Parquets com PyArrow. Os logs JSONL ficam em reports/execution. Para evidências marcadas privadas nos relatórios, use os manifestos, testes e instruções que acompanham este repositório. Os arquivos privados e seus links não são necessários para executar a rota HTTP.
+
+### DVC
+
+Em clone separado, com a venv ativa e acesso ao armazenamento privado, substitua os dois caminhos de exemplo abaixo. Confira os SHA-256 restaurados antes de executar o estágio. As saídas ficam em `data/reproduction/published/` e os eventos em `data/reproduction/events/`. O comparador verifica a equivalência lógica, considerando os campos operacionais variáveis.
+
+```text
+python -m pip install dvc==3.67.1
+dvc remote add --local -d fpip-local "<private-store>"
+dvc pull data/raw/anp/ca-2025-01.zip.dvc data/raw/anp/ca-2025-02.zip.dvc data/raw/anp/ca-2026-01.zip.dvc data/raw/ibge/municipalities.json.dvc data/raw/bcb/ipca_2025-01_2026-06.json.dvc
 dvc repro --force --no-run-cache reproduce
+python scripts/verify_reproduction.py "<reference-publication>" data/reproduction/published
 ```
 
-Confira os SHA-256 restaurados com o manifesto de aquisição antes da execução. O estágio local escreve as versões e o ponteiro em `data/reproduction/published/` e os eventos em `data/reproduction/events/`. A reprodução forçada gera UUIDs e hashes de artefatos novos. Para comparar com uma referência privada, execute `python scripts/verify_reproduction.py <pasta-publicada-de-referência> data/reproduction/published`. Use `dvc pull reproduce` para restaurar os artefatos referenciados pelo lock, quando disponíveis no armazenamento privado.
+## Testes e CI
+
+Para executar a suíte acadêmica, instale os extras de desenvolvimento e acadêmicos.
+
+```text
+python -m pip install ".[dev,academic]"
+```
+
+No Windows, acrescente -c requirements-windows-py313.txt à instalação.
+
+```text
+python -m ruff check src tests examples/academic scripts/verify_reproduction.py
+python -m ruff format --check src tests examples/academic scripts/verify_reproduction.py
+python -m pytest --cov=fpip --cov-branch --cov-report=term-missing --cov-fail-under=90
+python -m pytest examples/academic
+```
+
+A CI constrói e instala o wheel, verifica a CLI, roda as suítes sintéticas e aplica o limiar combinado de linhas e ramificações. O teste de compartilhamento de arquivo específico do Windows é ignorado no Linux.
+
+## Estrutura do repositório
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `src/fpip/` | ETL Python |
+| `tests/`, `examples/academic/` | Testes sintéticos e exemplos acadêmicos |
+| `docs/` | Desenho, contratos e rastreabilidade |
+| `data/raw/`, `dvc.yaml`, `dvc.lock` | Ponteiros e grafo de reprodução |
+| `reports/discovery/acquisition_manifest.json` | Proveniência e hashes dos snapshots |
+| `.github/workflows/ci.yml` | CI Windows e Linux |
+
+## Direitos e referências
+
+A licença MIT cobre somente o código próprio do FPIP. Dependências conservam suas licenças. Arquivos de dados reais, brutos ou derivados, e materiais acadêmicos de terceiros permanecem privados. Os resumos estatísticos nacionais apresentados foram autorizados para preparação, sujeitos à liberação final. Consulte os termos de cada fonte para obtenção, atribuição e reuso.
+
+[Arquitetura](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Contratos físicos](docs/architecture/PHYSICAL_DATA_CONTRACTS.md) · [Catálogo de produtos](docs/requirements/DATA_PRODUCTS_CATALOG.md) · [Fontes](docs/discovery/SOURCE_CATALOG.md) · [CI](.github/workflows/ci.yml) · [Licença](LICENSE)
