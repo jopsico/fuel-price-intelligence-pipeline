@@ -17,7 +17,7 @@ $p = '.\.venv\Scripts\python.exe'
 | `test_jupyter.py` | Célula sintética em ipykernel separado da própria venv, em `127.0.0.1`, com prontidão e desligamento verificados. |
 | `test_ferramentas.py` | Diagnósticos de ferramentas, Git e hooks em repositório temporário sem commits. |
 
-Use `-k nome_do_teste` para um cenário ou o nome do módulo para um grupo. A matriz registra os comandos, a evidência e as pendências por ID. Os casos de falha verificam a exceção ou o código de retorno esperado. [Matriz curricular](../../docs/TRACEABILITY_MATRIX.md)
+Use `-k nome_do_teste` para um cenário ou o nome do módulo para um grupo. Os casos de falha verificam a exceção ou o código de retorno esperado. [Conceitos aplicados no projeto](../../README.md#conceitos-aplicados-na-disciplina)
 
 Para repetir especificamente as verificações de kernel, clone sintético e invocação do hook, execute localmente com a permissão já existente para ZeroMQ e Git for Windows. No sandbox, essas três provas são puladas somente se aparecer o erro de permissão conhecido.
 
